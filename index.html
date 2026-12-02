@@ -1,32 +1,103 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    body {background-color: #0d0e11}
-    p.p2 {margin: 0.0px 0.0px 24.0px 0.0px; font: 12.0px 'PingFang SC'; color: #888f95; -webkit-text-stroke: #888f95}
-    li.li3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #e2e5e8; -webkit-text-stroke: #e2e5e8}
-    li.li4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'PingFang SC'; color: #e2e5e8; -webkit-text-stroke: #e2e5e8}
-    span.s1 {font: 28.0px '.PingFang UI SC'; font-kerning: none; background-color: #121419}
-    span.s2 {font-kerning: none; background-color: #121419}
-    span.s3 {background-color: #121419; -webkit-text-stroke: 0px #000000}
-    span.s4 {font: 12.0px 'PingFang SC'; font-kerning: none; background-color: #121419}
-    span.s5 {font: 12.0px 'Helvetica Neue'; background-color: #121419; -webkit-text-stroke: 0px #000000}
-    span.s6 {font: 12.0px 'Helvetica Neue'; text-decoration: underline ; font-kerning: none; color: #6bb6ff; -webkit-text-stroke: 0px #6bb6ff}
-    ul.ul1 {list-style-type: disc}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>烧烤味玉米片的主页</title>
+<style>
+  :root {
+    --bg: #0e1014;
+    --card: #171a21;
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --accent: #7cc4ff;
+    --line: #262a33;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 0%, #1b2030 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    padding: 40px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+  }
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 600;
+    color: #0e1014;
+    background: linear-gradient(135deg, #7cc4ff, #a8e6a1);
+    margin-bottom: 20px;
+  }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .5px; }
+  .tagline { margin: 0 0 28px; color: var(--muted); font-size: 15px; }
+  .section-title {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 28px 0 12px;
+  }
+  ul { margin: 0; padding-left: 18px; line-height: 1.9; font-size: 15px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .links a {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all .18s ease;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
 </head>
 <body>
-<h1 style="margin: 0.0px 0.0px 8.0px 0.0px; font: 28.0px 'Helvetica Neue'; color: #e2e5e8; -webkit-text-stroke: #e2e5e8"><span class="s1"><b>你好，我是</b></span><span class="s2"><b> 烧烤味玉米片</b><b></b></span></h1>
-<p class="p2"><span class="s2">这是我的第一张网页</span></p>
-<ul class="ul1">
-  <li class="li3"><span class="s3"></span><span class="s4">我在学</span><span class="s2"> GitHub</span></li>
-  <li class="li4"><span class="s5"></span><span class="s2">刚刚做出了自己的网址</span></li>
-  <li class="li3"><span class="s3"></span><span class="s4">我的仓库：<a href="https://github.com/DXXXX-xx/Do"><span class="s6">Do</span></a></span></li>
-</ul>
+  <main class="card">
+    <div class="avatar">玉</div>
+
+    <h1>烧烤味玉米片</h1>
+    <p class="tagline">正在学 GitHub，刚刚做出了自己的第一个网页。</p>
+
+    <div class="section-title">关于我</div>
+    <ul>
+      <li>零基础开始学编程工具</li>
+      <li>会建仓库、存版本、看改动记录</li>
+      <li>下一个目标：学会分支和合并</li>
+    </ul>
+
+    <div class="section-title">找到我</div>
+    <div class="links">
+      <a href="https://github.com/DXXXX-xx">GitHub 主页</a>
+      <a href="https://github.com/DXXXX-xx/Do">我的仓库 Do</a>
+    </div>
+
+    <footer>用 GitHub Pages 免费搭建 · 2026</footer>
+  </main>
 </body>
 </html>
