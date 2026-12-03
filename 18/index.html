@@ -90,6 +90,17 @@
     display:block;width:100%;aspect-ratio:1;object-fit:cover;
     background:#e6dccb;
   }
+  .polaroid.missing{cursor:default}
+  .polaroid.missing .blank{
+    display:grid;place-items:center;aspect-ratio:1;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 2px, transparent 2px 9px),
+      #f3ead9;
+    color:#c2b39c;font-family:"Kaiti SC",serif;font-size:12px;letter-spacing:3px;
+    box-shadow:inset 0 0 0 1px rgba(190,170,140,.25);
+  }
+  .polaroid.missing figcaption b,
+  .polaroid.missing figcaption span{color:#b3a48d}
   figcaption{
     padding:11px 2px 14px;text-align:center;
     font-family:"Kaiti SC","Songti SC",serif;color:#5a4d40;
@@ -160,7 +171,6 @@
   <div class="born">2008.12.08 · 农历十一月十一</div>
   <h1>十八年</h1>
   <p class="sub">一岁一张，贴满这面墙</p>
-  <p class="hint">照片歪着贴，是因为它们本来就是被随手夹进相册的。<br>移上去会扶正，点开会放大。</p>
 </header>
 
 <main class="wall" id="wall"></main>
@@ -175,34 +185,21 @@
 <script>
   const START_YEAR = 2008;
 
-  // 每张：年龄、那一年的小字（可以随时改）
-  const notes = [
-    "他出生那年，下了很大的雪。",
-    "第一次会走路，扶着沙发。",
-    "开始会喊人了。",
-    "幼儿园第一天，哭了半小时。",
-    "第一次自己吃饭，衣服全是。",
-    "小学开学，书包比人大。",
-    "学会了骑车。",
-    "第一次拿奖状回家。",
-    "开始迷上打游戏。",
-    "个子突然窜起来。",
-    "第一次一个人坐地铁。",
-    "中考前的那个夏天。",
-    "高中住校，箱子自己拖。",
-    "学会自己做一顿饭。",
-    "有了第一台自己的手机。",
-    "高考，考完那天下雨。",
-    "第一次自己去很远的地方。",
-    "十八岁，还是那张脸。"
-  ];
+  // 每张：年龄、照片、小字（小字留空就不显示，等你自己写）
+  const missingYears = [2013, 2019];        // 这两年暂时没有照片
+  const notes = {};                          // 例如 { 2015: "在外婆家院子里" }
 
-  const photos = Array.from({length: 18}, (_, i) => ({
-    age: i,
-    year: START_YEAR + i,
-    img: `img/age${String(i).padStart(2, "0")}.jpg`,
-    note: notes[i]
-  }));
+  const photos = Array.from({length: 18}, (_, i) => {
+    const year = START_YEAR + i;
+    const missing = missingYears.includes(year);
+    return {
+      age: i,
+      year,
+      img: missing ? null : `img/age${String(i).padStart(2, "0")}.jpg`,
+      note: notes[year] || "",
+      missing
+    };
+  });
 
   // 固定随机：每次刷新墙的排布一样
   let seed = 20261208;
@@ -220,13 +217,20 @@
     fig.style.setProperty("--rot", rot + "deg");
     fig.style.setProperty("--py", py + "px");
     fig.style.setProperty("--d", d + "s");
+    if (p.missing) fig.classList.add("missing");
     fig.dataset.i = i;
     fig.innerHTML = `
       <span class="tape"></span>
-      <div class="enter"><div class="inner"><img src="${p.img}" alt="${p.age} 岁" loading="lazy"></div></div>
+      <div class="enter">
+        <div class="inner">${
+          p.missing
+            ? '<div class="blank">照片待补</div>'
+            : `<img src="${p.img}" alt="${p.age} 岁" loading="lazy">`
+        }</div>
+      </div>
       <figcaption>
         <b>${p.age} 岁</b><span>${p.year}</span>
-        <em>${p.note}</em>
+        ${p.note ? `<em>${p.note}</em>` : ""}
       </figcaption>`;
     wall.appendChild(fig);
   });
@@ -317,7 +321,10 @@
     }, 160);
   }
 
-  cards.forEach((el) => el.addEventListener("click", () => openAt(+el.dataset.i)));
+  cards.forEach((el) => {
+    if (el.classList.contains("missing")) return;
+    el.addEventListener("click", () => openAt(+el.dataset.i));
+  });
   stage.addEventListener("click", (e) => {
     if (e.target === stage || e.target === ghost) close();
   });
