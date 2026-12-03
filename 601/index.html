@@ -246,10 +246,10 @@
 <div id="prologue">
   <div class="poem">
     <p class="l1" data-start="0.2">如果我学得了一丝一毫的好脾气，</p>
-    <p class="l2" data-start="1.15">如果我学得了一点点接人待物的和气，</p>
-    <p class="l3" data-start="2.05">如果我能宽恕人，体谅人，</p>
-    <p class="l4" data-start="3.15">——我都得感谢我的慈母。</p>
-    <p class="sign" data-start="4.35">胡适《我的母亲》</p>
+    <p class="l2" data-start="1.70">如果我学得了一点点接人待物的和气，</p>
+    <p class="l3" data-start="3.30">如果我能宽恕人，体谅人，</p>
+    <p class="l4" data-start="4.60">——我都得感谢我的慈母。</p>
+    <p class="sign" data-start="5.90">胡适《我的母亲》</p>
   </div>
 </div>
 
@@ -330,7 +330,7 @@
 
   // 序：播完自动淡出
   const prologue = document.getElementById("prologue");
-  const STEP = 0.06;                       // 每个字之间的间隔
+  const STEP = 0.085;                       // 每个字之间的间隔
   prologue.querySelectorAll(".poem p").forEach((p) => {
     const base = parseFloat(p.dataset.start || "0");
     const text = p.textContent.trim();
@@ -351,7 +351,7 @@
       prologue.classList.add("gone");
       sessionStorage.setItem("prologueDone", "1");
       setTimeout(() => prologue.remove(), 2000);
-    }, 7200);
+    }, 8600);
   }
 
   document.getElementById("replay").addEventListener("click", () => {
