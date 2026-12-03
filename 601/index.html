@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e6">
+<title>601 御膳房 · 总导演佳作欣赏</title>
+<style>
+  :root {
+    --paper: #f7f1e6;
+    --paper-2: #efe5d4;
+    --card: #fffdf8;
+    --ink: #3b332b;
+    --ink-soft: #6b6055;
+    --ink-faint: #9a8e80;
+    --line: #e3d8c6;
+    --accent: #a8632f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(1100px 520px at 12% -8%, #fffaf1 0%, rgba(255,250,241,0) 70%),
+      radial-gradient(900px 480px at 92% 6%, #f4e6d1 0%, rgba(244,230,209,0) 72%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .05;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- 序 ---------- */
+  #prologue {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8vh 24px;
+    background:
+      radial-gradient(900px 500px at 50% 15%, #fffbf3 0%, rgba(255,251,243,0) 70%),
+      linear-gradient(180deg, #f8f2e7 0%, #efe4d2 100%);
+    transition: opacity 1.8s ease;
+  }
+  #prologue.gone { opacity: 0; pointer-events: none; }
+  .poem {
+    max-width: 620px;
+    font-family: "Songti SC", "Source Han Serif SC", "Georgia", serif;
+    font-size: clamp(17px, 2.4vw, 23px);
+    line-height: 2.1;
+    letter-spacing: 1.2px;
+    color: #4a4139;
+  }
+  .poem p {
+    margin: 0 0 1.15em;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+    animation: appear 1.6s cubic-bezier(.25, .8, .3, 1) forwards;
+  }
+  .poem .l1 { animation-delay: .8s; }
+  .poem .l2 { animation-delay: 4.1s; }
+  .poem .l3 { animation-delay: 7.4s; }
+  .poem .l4 {
+    margin-top: 2.2em;
+    padding-left: 1.5em;
+    animation-delay: 11.8s;
+  }
+  .poem .sign {
+    margin: 2.6em 0 0;
+    padding-left: 1.5em;
+    font-size: .68em;
+    letter-spacing: 2px;
+    color: #b3a795;
+    animation-delay: 14.2s;
+  }
+  @keyframes appear {
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .poem p { animation-duration: .01s; animation-delay: 0s !important; }
+    .entry { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- 头部 ---------- */
+  .wrap { position: relative; z-index: 1; }
+  header {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 84px 24px 20px;
+    text-align: center;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--ink-faint);
+    margin-bottom: 22px;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-family: "Songti SC", "Source Han Serif SC", serif;
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: #3a322a;
+  }
+  .subtitle {
+    margin: 0;
+    font-family: "Songti SC", serif;
+    font-size: clamp(14px, 2.6vw, 17px);
+    letter-spacing: 4px;
+    color: var(--accent);
+  }
+  .meta {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 20px;
+    font-size: 13px;
+    color: var(--ink-faint);
+    letter-spacing: 1px;
+  }
+
+  /* ---------- 时间线 ---------- */
+  .timeline {
+    position: relative;
+    max-width: 880px;
+    margin: 40px auto 0;
+    padding: 20px 24px 40px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--line) 8%, var(--line) 92%, transparent);
+  }
+  .entry {
+    position: relative;
+    display: flex;
+    gap: 44px;
+    margin-bottom: 46px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .3, 1);
+  }
+  .entry.in { opacity: 1; transform: translateY(0); }
+  .entry:nth-child(odd) { flex-direction: row; }
+  .entry:nth-child(even) { flex-direction: row-reverse; }
+  .entry .side { flex: 1 1 0; min-width: 0; }
+  .entry .gap { width: 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(90, 70, 40, .09);
+    transition: transform .5s cubic-bezier(.2, .7, .3, 1), box-shadow .5s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 46px rgba(90, 70, 40, .15);
+  }
+  .card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #efe7da;
+  }
+  .card .body { padding: 18px 20px 20px; }
+  .date {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-family: "Songti SC", "Source Han Serif SC", serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+  }
+  .desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  .dot {
+    position: absolute;
+    left: 50%;
+    top: 26px;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid #cdbfa9;
+    z-index: 2;
+  }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 24px 90px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 2;
+    color: var(--ink-faint);
+    letter-spacing: 1px;
+  }
+  footer .heart { color: #c98a6a; }
+  .replay {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #b3a795;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-bottom: 1px dashed #d8cbb8;
+  }
+
+  @media (max-width: 720px) {
+    .timeline::before, .dot { display: none; }
+    .entry, .entry:nth-child(even) { flex-direction: row; gap: 0; }
+    .entry .side { flex: 1 1 100%; }
+    .entry .side.empty { display: none; }
+    .timeline { padding: 10px 18px 30px; }
+    .entry { margin-bottom: 30px; }
+    header { padding-top: 64px; }
+    .meta { font-size: 12px; letter-spacing: .5px; gap: 4px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="prologue">
+  <div class="poem">
+    <p class="l1">如果我学得了一丝一毫的好脾气，</p>
+    <p class="l2">如果我学得了一点点接人待物的和气，</p>
+    <p class="l3">如果我能宽恕人，体谅人，</p>
+    <p class="l4">——我都得感谢我的慈母。</p>
+    <p class="sign">胡适《我的母亲》</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">六〇一 · 家宴档案</div>
+    <h1>601 御膳房</h1>
+    <p class="subtitle">总导演佳作欣赏</p>
+    <div class="meta">
+      <span><span id="count">12</span> 道菜</span>
+      <span>从 <span id="first">2025 年 8 月</span> 开始</span>
+      <span>持续记录中</span>
+    </div>
+  </header>
+
+  <main class="timeline" id="timeline"></main>
+
+  <footer>
+    每一道菜，都是她在厨房站了很久的那段时间。<br>
+    <span class="heart">♥</span> 601 御膳房 · 家人共同记下
+    <br><span class="replay" id="replay">重看序</span>
+  </footer>
+</div>
+
+<script>
+  const dishes = [
+    { img: "IMG_4428.jpg", date: "2025-08-16", title: "一盆黄馒头", desc: "黄澄澄装满一盆，手已经伸进去了。" },
+    { img: "IMG_4587.jpg", date: "2025-08-30", title: "车里的一碗面", desc: "在车里吃的一碗拌面，紫色的灯照在碗边上。" },
+    { img: "IMG_4668.jpg", date: "2025-09-08", title: "番茄肉酱意面", desc: "番茄肉酱拌的意面，旁边还卧了一个煎蛋。" },
+    { img: "IMG_5380.jpg", date: "2025-10-24", title: "爸爸擀皮，妈妈包", desc: "一个擀皮，一个包，桌子中间是拌好的馅。" },
+    { img: "IMG_5454.jpg", date: "2025-10-31", title: "鸡丝宽面", desc: "宽面拌了酱，上面码着切好的鸡胸肉。" },
+    { img: "IMG_5855.jpg", date: "2025-11-17", title: "玉米鸡肉丸", desc: "玉米粒、鸡肉丸和青菜，装在一只玻璃碗里。" },
+    { img: "IMG_8467.jpg", date: "2026-04-15", title: "太阳饼", desc: "一张圆饼切成十二瓣，在锅里摆成一轮太阳。" },
+    { img: "IMG_9704.jpg", date: "2026-06-22", title: "虾仁鲜肉汤圆", desc: "咬开的汤圆，里头是鲜肉和一整只虾仁。" },
+    { img: "IMG_0021.jpg", date: "2026-07-15", title: "手掰馒头", desc: "用手掰开的馒头，里头的孔洞还看得清清楚楚。" },
+    { img: "IMG_0366.jpg", date: "2026-07-30", title: "蒜苗炒牛肉", desc: "蒜苗和泡椒炒牛肉，旁边还有一盘青菜。" },
+    { img: "IMG_1269.jpg", date: "2026-09-06", title: "红豆汤圆", desc: "红豆煮得起了沙，泡着几颗小汤圆。" },
+    { img: "IMG_2247.jpg", date: "2026-10-27", title: "铁锅土豆鸡", desc: "铁锅里的土豆烧鸡，汤汁还在锅底晃。" }
+  ];
+
+  const fmt = (d) => {
+    const [y, m, day] = d.split("-");
+    return `${y} 年 ${Number(m)} 月 ${Number(day)} 日`;
+  };
+
+  const timeline = document.getElementById("timeline");
+  dishes.forEach((d, i) => {
+    const entry = document.createElement("div");
+    entry.className = "entry";
+    entry.innerHTML = `
+      <div class="side">
+        <article class="card">
+          <img src="img/${d.img}" alt="${d.title}" loading="lazy">
+          <div class="body">
+            <div class="date">${fmt(d.date)}</div>
+            <h2>${d.title}</h2>
+            <p class="desc">${d.desc}</p>
+          </div>
+        </article>
+      </div>
+      <div class="side empty"></div>`;
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    entry.appendChild(dot);
+    timeline.appendChild(entry);
+  });
+
+  document.getElementById("count").textContent = dishes.length;
+  document.getElementById("first").textContent = `${dishes[0].date.slice(0, 4)} 年 ${Number(dishes[0].date.slice(5, 7))} 月`;
+
+  // 逐条淡入
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll(".entry").forEach((el) => io.observe(el));
+
+  // 序：播完自动淡出
+  const prologue = document.getElementById("prologue");
+  const finish = () => {
+    prologue.classList.add("gone");
+    setTimeout(() => prologue.remove(), 2000);
+  };
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (sessionStorage.getItem("prologueDone") || reduced) {
+    prologue.remove();
+  } else {
+    setTimeout(() => {
+      prologue.classList.add("gone");
+      sessionStorage.setItem("prologueDone", "1");
+      setTimeout(() => prologue.remove(), 2000);
+    }, 17000);
+  }
+
+  document.getElementById("replay").addEventListener("click", () => {
+    sessionStorage.removeItem("prologueDone");
+    location.reload();
+  });
+</script>
+</body>
+</html>
