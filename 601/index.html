@@ -62,34 +62,27 @@
     letter-spacing: 1.2px;
     color: #4a4139;
   }
-  .poem p {
-    margin: 0 0 1.15em;
+  .poem p { margin: 0 0 1.05em; }
+  .poem .ch {
+    display: inline-block;
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(5px);
-    animation: appear 2.6s cubic-bezier(.25, .8, .3, 1) forwards;
+    transform: translateY(6px);
+    filter: blur(4px);
+    animation: chIn 1.15s cubic-bezier(.2, .7, .3, 1) forwards;
   }
-  .poem .l1 { animation-delay: .2s; }
-  .poem .l2 { animation-delay: 1.1s; }
-  .poem .l3 { animation-delay: 2.0s; }
-  .poem .l4 {
-    margin-top: 2.2em;
-    padding-left: 1.5em;
-    animation-delay: 3.7s;
-  }
+  .poem .l4 { margin-top: 1.9em; padding-left: 1.5em; }
   .poem .sign {
-    margin: 2.6em 0 0;
+    margin: 2.4em 0 0;
     padding-left: 1.5em;
     font-size: .68em;
     letter-spacing: 2px;
     color: #b3a795;
-    animation-delay: 5.2s;
   }
-  @keyframes appear {
+  @keyframes chIn {
     to { opacity: 1; transform: translateY(0); filter: blur(0); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .poem p { animation-duration: .01s; animation-delay: 0s !important; }
+    .poem .ch { animation: none; opacity: 1; filter: none; transform: none; }
     .entry { opacity: 1; transform: none; transition: none; }
   }
 
@@ -252,11 +245,11 @@
 
 <div id="prologue">
   <div class="poem">
-    <p class="l1">如果我学得了一丝一毫的好脾气，</p>
-    <p class="l2">如果我学得了一点点接人待物的和气，</p>
-    <p class="l3">如果我能宽恕人，体谅人，</p>
-    <p class="l4">——我都得感谢我的慈母。</p>
-    <p class="sign">胡适《我的母亲》</p>
+    <p class="l1" data-start="0.2">如果我学得了一丝一毫的好脾气，</p>
+    <p class="l2" data-start="1.15">如果我学得了一点点接人待物的和气，</p>
+    <p class="l3" data-start="2.05">如果我能宽恕人，体谅人，</p>
+    <p class="l4" data-start="3.15">——我都得感谢我的慈母。</p>
+    <p class="sign" data-start="4.35">胡适《我的母亲》</p>
   </div>
 </div>
 
@@ -337,10 +330,19 @@
 
   // 序：播完自动淡出
   const prologue = document.getElementById("prologue");
-  const finish = () => {
-    prologue.classList.add("gone");
-    setTimeout(() => prologue.remove(), 2000);
-  };
+  const STEP = 0.06;                       // 每个字之间的间隔
+  prologue.querySelectorAll(".poem p").forEach((p) => {
+    const base = parseFloat(p.dataset.start || "0");
+    const text = p.textContent.trim();
+    p.textContent = "";
+    [...text].forEach((ch, i) => {
+      const span = document.createElement("span");
+      span.className = "ch";
+      span.textContent = ch;
+      span.style.animationDelay = (base + i * STEP).toFixed(3) + "s";
+      p.appendChild(span);
+    });
+  });
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (sessionStorage.getItem("prologueDone") || reduced) {
     prologue.remove();
@@ -349,7 +351,7 @@
       prologue.classList.add("gone");
       sessionStorage.setItem("prologueDone", "1");
       setTimeout(() => prologue.remove(), 2000);
-    }, 7600);
+    }, 7200);
   }
 
   document.getElementById("replay").addEventListener("click", () => {
