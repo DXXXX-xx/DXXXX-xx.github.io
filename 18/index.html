@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efe6d8">
+<title>十八年 · 拍立得墙</title>
+<style>
+  :root{
+    --wall:#eee4d3;
+    --frame:#fffdf8;
+    --ink:#3a3029;
+    --faint:#8d8073;
+    --shadow:0 10px 24px rgba(74,52,30,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #fdf7ea 0%, rgba(253,247,234,0) 70%),
+      radial-gradient(900px 600px at 100% 20%, #f3e8d6 0%, rgba(243,232,214,0) 70%),
+      linear-gradient(180deg,#efe6d6 0%,#e7dbc7 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  header{
+    position:relative;z-index:1;
+    max-width:900px;margin:0 auto;padding:72px 24px 10px;text-align:center;
+  }
+  .born{
+    font-size:12px;letter-spacing:4px;color:var(--faint);margin-bottom:18px;
+  }
+  h1{
+    margin:0 0 10px;
+    font-family:"Songti SC","Source Han Serif SC",serif;
+    font-size:clamp(34px,7vw,54px);font-weight:600;letter-spacing:10px;
+  }
+  .sub{
+    font-family:"Kaiti SC","Songti SC",serif;
+    font-size:clamp(13px,2.4vw,16px);color:#8a7a68;letter-spacing:2px;
+  }
+  .hint{
+    margin:26px auto 0;max-width:380px;font-size:12px;line-height:1.9;
+    color:#a99b89;letter-spacing:1px;
+  }
+
+  /* ---------- 墙 ---------- */
+  .wall{
+    position:relative;z-index:1;
+    max-width:1180px;margin:20px auto 0;padding:40px 28px 120px;
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;
+    gap:34px 6px;
+  }
+  .polaroid{
+    position:relative;
+    margin:0;padding:13px 13px 0;
+    background:var(--frame);
+    box-shadow:var(--shadow);
+    transform:rotate(var(--rot)) translate3d(0,var(--py,0px),0);
+    transition:box-shadow .45s ease;
+    cursor:pointer;
+    will-change:transform;
+  }
+  .polaroid:hover{box-shadow:0 22px 44px rgba(74,52,30,.24)}
+  .polaroid.s{width:178px}
+  .polaroid.m{width:214px}
+  .polaroid.l{width:254px}
+  .tape{
+    position:absolute;top:-11px;left:50%;
+    width:86px;height:24px;margin-left:-43px;
+    background:rgba(232,214,175,.72);
+    border-left:1px dashed rgba(255,255,255,.5);
+    border-right:1px dashed rgba(255,255,255,.5);
+    transform:rotate(-4deg);
+    box-shadow:0 1px 3px rgba(120,95,60,.12);
+  }
+  .enter{animation:drop .95s cubic-bezier(.18,.89,.32,1.16) both;animation-delay:var(--d,0s)}
+  .inner{transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+  .polaroid:hover .inner{
+    transform:rotate(calc(-1 * var(--rot))) translateY(-14px) scale(1.045);
+  }
+  .polaroid img{
+    display:block;width:100%;aspect-ratio:1;object-fit:cover;
+    background:#e6dccb;
+  }
+  figcaption{
+    padding:11px 2px 14px;text-align:center;
+    font-family:"Kaiti SC","Songti SC",serif;color:#5a4d40;
+  }
+  figcaption b{font-size:14px;letter-spacing:1px}
+  figcaption span{font-size:11px;color:#a2947f;margin-left:6px;letter-spacing:1px}
+  figcaption em{
+    display:block;margin-top:5px;font-size:11.5px;font-style:normal;
+    color:#9a8c78;letter-spacing:.5px;
+  }
+  @keyframes drop{
+    from{opacity:0;transform:translateY(-70px) rotate(calc(var(--rot) * 2.2)) scale(.94)}
+    60%{opacity:1}
+    to{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+  }
+
+  /* ---------- 放大 ---------- */
+  #stage{
+    position:fixed;inset:0;z-index:60;display:none;
+    background:rgba(26,20,14,.55);
+    backdrop-filter:blur(14px) saturate(.8);
+    -webkit-backdrop-filter:blur(14px) saturate(.8);
+    opacity:0;transition:opacity .4s ease;
+  }
+  #stage.on{display:block;opacity:1}
+  #ghost{
+    position:fixed;display:block;left:0;top:0;
+    box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 10px #fffdf8;
+    background:#fffdf8;
+    transform-origin:center center;
+    will-change:transform;
+    opacity:1;
+  }
+  #stage .cap{
+    position:fixed;left:0;right:0;bottom:26px;text-align:center;
+    color:#f4ece0;font-family:"Kaiti SC","Songti SC",serif;
+    letter-spacing:2px;font-size:14px;
+    opacity:0;transition:opacity .5s ease .2s;
+  }
+  #stage.on .cap{opacity:1}
+  #stage .nav{
+    position:fixed;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);
+    color:#f4ece0;font-size:18px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;opacity:0;transition:opacity .4s ease .2s;
+  }
+  #stage.on .nav{opacity:1}
+  #stage .nav:hover{background:rgba(255,255,255,.18)}
+  #prev{left:22px} #next{right:22px}
+
+  @media (max-width:720px){
+    .wall{gap:22px 4px;padding:26px 14px 90px}
+    .polaroid.s{width:44vw} .polaroid.m{width:44vw} .polaroid.l{width:44vw}
+    .tape{width:64px;margin-left:-32px;height:19px}
+    #stage .nav{width:38px;height:38px}
+    #prev{left:10px} #next{right:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .enter{animation:none}
+    .polaroid{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="born">2008.12.08 · 农历十一月十一</div>
+  <h1>十八年</h1>
+  <p class="sub">一岁一张，贴满这面墙</p>
+  <p class="hint">照片歪着贴，是因为它们本来就是被随手夹进相册的。<br>移上去会扶正，点开会放大。</p>
+</header>
+
+<main class="wall" id="wall"></main>
+
+<div id="stage">
+  <img id="ghost" alt="">
+  <button class="nav" id="prev" aria-label="上一张">‹</button>
+  <button class="nav" id="next" aria-label="下一张">›</button>
+  <div class="cap" id="cap"></div>
+</div>
+
+<script>
+  const START_YEAR = 2008;
+
+  // 每张：年龄、那一年的小字（可以随时改）
+  const notes = [
+    "他出生那年，下了很大的雪。",
+    "第一次会走路，扶着沙发。",
+    "开始会喊人了。",
+    "幼儿园第一天，哭了半小时。",
+    "第一次自己吃饭，衣服全是。",
+    "小学开学，书包比人大。",
+    "学会了骑车。",
+    "第一次拿奖状回家。",
+    "开始迷上打游戏。",
+    "个子突然窜起来。",
+    "第一次一个人坐地铁。",
+    "中考前的那个夏天。",
+    "高中住校，箱子自己拖。",
+    "学会自己做一顿饭。",
+    "有了第一台自己的手机。",
+    "高考，考完那天下雨。",
+    "第一次自己去很远的地方。",
+    "十八岁，还是那张脸。"
+  ];
+
+  const photos = Array.from({length: 18}, (_, i) => ({
+    age: i,
+    year: START_YEAR + i,
+    img: `img/age${String(i).padStart(2, "0")}.jpg`,
+    note: notes[i]
+  }));
+
+  // 固定随机：每次刷新墙的排布一样
+  let seed = 20261208;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+
+  const wall = document.getElementById("wall");
+  photos.forEach((p, i) => {
+    const size = rnd() < .28 ? "l" : rnd() < .55 ? "m" : "s";
+    const rot = (rnd() * 10 - 5).toFixed(2);
+    const py = (rnd() * 46 - 12).toFixed(0);
+    const d = (i * 0.075).toFixed(2);
+
+    const fig = document.createElement("figure");
+    fig.className = `polaroid ${size}`;
+    fig.style.setProperty("--rot", rot + "deg");
+    fig.style.setProperty("--py", py + "px");
+    fig.style.setProperty("--d", d + "s");
+    fig.dataset.i = i;
+    fig.innerHTML = `
+      <span class="tape"></span>
+      <div class="enter"><div class="inner"><img src="${p.img}" alt="${p.age} 岁" loading="lazy"></div></div>
+      <figcaption>
+        <b>${p.age} 岁</b><span>${p.year}</span>
+        <em>${p.note}</em>
+      </figcaption>`;
+    wall.appendChild(fig);
+  });
+
+  // 视差
+  const cards = [...document.querySelectorAll(".polaroid")];
+  const bases = cards.map((el) => parseFloat(el.style.getPropertyValue("--py")) || 0);
+  const speeds = cards.map(() => 0.02 + rnd() * 0.07);
+  let raf = null;
+  const parallax = () => {
+    const y = window.scrollY;
+    cards.forEach((el, i) => {
+      el.style.setProperty("--py", (bases[i] - y * speeds[i]).toFixed(1) + "px");
+    });
+    raf = null;
+  };
+  window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(parallax); }, { passive: true });
+
+  // 放大（FLIP）
+  const stage = document.getElementById("stage");
+  const ghost = document.getElementById("ghost");
+  const cap = document.getElementById("cap");
+  let cur = 0, open = false;
+
+  function target(id) {
+    const img = cards[id].querySelector("img");
+    const r = img.getBoundingClientRect();
+    const vw = innerWidth, vh = innerHeight;
+    let w = Math.min(vw * .86, 900);
+    let h = w;                               // 占位图是正方形
+    if (h > vh * .72) { h = vh * .72; w = h; }
+    return { left: (vw - w) / 2, top: (vh - h) / 2 - 16, w, h, src: img.src, from: r };
+  }
+
+  // 让 ghost 缩到某张卡片的位置（用 transform，不动布局）
+  function placeAt(id, animate) {
+    const t = target(id);
+    ghost.src = t.src;
+    ghost.style.transition = "none";
+    ghost.style.left = t.left + "px";
+    ghost.style.top = t.top + "px";
+    ghost.style.width = t.w + "px";
+    ghost.style.height = t.h + "px";
+    const s = t.from.width / t.w;
+    const dx = (t.from.left + t.from.width / 2) - (t.left + t.w / 2);
+    const dy = (t.from.top + t.from.height / 2) - (t.top + t.h / 2);
+    ghost.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`;
+    void ghost.offsetWidth;                  // 强制回流，让起始状态生效
+    if (animate) {
+      ghost.style.transition = "transform .52s cubic-bezier(.2,.85,.3,1)";
+      ghost.style.transform = "none";
+    }
+    return t;
+  }
+
+  function openAt(id) {
+    cur = id; open = true;
+    stage.classList.add("on");
+    cap.textContent = `${photos[id].age} 岁 · ${photos[id].year}　${photos[id].note}`;
+    placeAt(id, true);
+  }
+
+  function close() {
+    const t = target(cur);
+    const s = t.from.width / t.w;
+    const dx = (t.from.left + t.from.width / 2) - (t.left + t.w / 2);
+    const dy = (t.from.top + t.from.height / 2) - (t.top + t.h / 2);
+    ghost.style.transition = "transform .46s cubic-bezier(.4,0,.6,1)";
+    ghost.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`;
+    stage.classList.remove("on");
+    setTimeout(() => { open = false; }, 460);
+  }
+
+  function step(dir) {
+    cur = (cur + dir + photos.length) % photos.length;
+    const t = target(cur);
+    ghost.style.transition = "opacity .22s ease";
+    ghost.style.opacity = "0";
+    setTimeout(() => {
+      ghost.src = t.src;
+      ghost.style.left = t.left + "px";
+      ghost.style.top = t.top + "px";
+      ghost.style.width = t.w + "px";
+      ghost.style.height = t.h + "px";
+      ghost.style.transform = "none";
+      ghost.style.opacity = "1";
+      cap.textContent = `${photos[cur].age} 岁 · ${photos[cur].year}　${photos[cur].note}`;
+    }, 160);
+  }
+
+  cards.forEach((el) => el.addEventListener("click", () => openAt(+el.dataset.i)));
+  stage.addEventListener("click", (e) => {
+    if (e.target === stage || e.target === ghost) close();
+  });
+  document.getElementById("prev").addEventListener("click", (e) => { e.stopPropagation(); step(-1); });
+  document.getElementById("next").addEventListener("click", (e) => { e.stopPropagation(); step(1); });
+  addEventListener("keydown", (e) => {
+    if (!open) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+</script>
+</body>
+</html>
