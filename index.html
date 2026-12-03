@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>烧烤味玉米片的主页</title>
+<title>烧烤味玉米片</title>
 <style>
   :root {
-    --bg: #0e1014;
-    --card: #171a21;
-    --text: #e8eaed;
-    --muted: #9aa0a6;
-    --accent: #7cc4ff;
-    --line: #262a33;
+    --bg: #131518;
+    --card: #191c20;
+    --line: #24282e;
+    --text: #e4e6e8;
+    --muted: #8b9099;
+    --soft: #a9b2bd;
   }
   * { box-sizing: border-box; }
   body {
@@ -20,84 +20,90 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    background: radial-gradient(circle at 50% 0%, #1b2030 0%, var(--bg) 60%);
+    padding: 32px 20px;
+    background: radial-gradient(circle at 50% -10%, #1c2026 0%, var(--bg) 55%);
     color: var(--text);
     font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
   .card {
     width: 100%;
-    max-width: 560px;
-    padding: 40px;
-    border-radius: 18px;
+    max-width: 480px;
+    padding: 52px 44px 40px;
+    border-radius: 22px;
     background: var(--card);
     border: 1px solid var(--line);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+    text-align: center;
   }
   .avatar {
-    width: 64px;
-    height: 64px;
+    width: 96px;
+    height: 96px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 26px;
-    font-weight: 600;
-    color: #0e1014;
-    background: linear-gradient(135deg, #7cc4ff, #a8e6a1);
-    margin-bottom: 20px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 24px;
+    filter: saturate(.82) contrast(.98);
+    box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .45);
   }
-  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .5px; }
-  .tagline { margin: 0 0 28px; color: var(--muted); font-size: 15px; }
-  .section-title {
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 28px 0 12px;
+  h1 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 2px;
   }
-  ul { margin: 0; padding-left: 18px; line-height: 1.9; font-size: 15px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .links a {
-    display: inline-block;
-    padding: 9px 16px;
-    border-radius: 99px;
-    border: 1px solid var(--line);
-    color: var(--text);
-    text-decoration: none;
+  .tagline {
+    margin: 0 auto 36px;
+    max-width: 320px;
     font-size: 14px;
-    transition: all .18s ease;
-  }
-  .links a:hover { border-color: var(--accent); color: var(--accent); }
-  footer {
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
+    line-height: 1.85;
     color: var(--muted);
+  }
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 0 0 8px;
+    border: 0;
+  }
+  .lines { list-style: none; margin: 0; padding: 0; text-align: left; }
+  .lines li {
+    padding: 16px 2px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--soft);
+    letter-spacing: .3px;
+    border-bottom: 1px solid var(--line);
+  }
+  .lines li:last-child { border-bottom: 0; }
+  footer {
+    margin-top: 28px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #6b7078;
+  }
+  footer a { color: #6b7078; text-decoration: none; border-bottom: 1px solid #2f343b; }
+  footer a:hover { color: var(--soft); border-color: var(--soft); }
+  @media (max-width: 420px) {
+    .card { padding: 40px 26px 32px; }
   }
 </style>
 </head>
 <body>
   <main class="card">
-    <div class="avatar">玉</div>
+    <img class="avatar" src="avatar.jpg" alt="烧烤味玉米片">
 
     <h1>烧烤味玉米片</h1>
-    <p class="tagline">正在学 GitHub，刚刚做出了自己的第一个网页。</p>
+    <p class="tagline">受尔厄尼诺影响，明年的巧克力或将面临全面涨价。</p>
 
-    <div class="section-title">关于我</div>
-    <ul>
-      <li>零基础开始学编程工具</li>
-      <li>会建仓库、存版本、看改动记录</li>
-      <li>下一个目标：学会分支和合并</li>
+    <hr class="divider">
+
+    <ul class="lines">
+      <li>最喜欢的饮品店是喜茶和李若桃。</li>
+      <li>我在25年永远失去了我的胆囊。</li>
+      <li>我爱我的家人和朋友。</li>
     </ul>
 
-    <div class="section-title">找到我</div>
-    <div class="links">
-      <a href="https://github.com/DXXXX-xx">GitHub 主页</a>
-      <a href="https://github.com/DXXXX-xx/Do">我的仓库 Do</a>
-    </div>
-
-    <footer>用 GitHub Pages 免费搭建 · 2026</footer>
+    <footer><a href="https://github.com/DXXXX-xx">GitHub</a></footer>
   </main>
 </body>
 </html>
